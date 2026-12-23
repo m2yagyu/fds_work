@@ -17,7 +17,7 @@
 CO 収率 0.05、格子 0.1 m（流体部分だけにメッシュ）、計算時間 300 s。
 
 入力は `tools/gen_cases.py` が 1 か所の定義から生成する（`fds_work/` から
-`.venv/bin/python tools/gen_cases.py cases`）。共通の設定を変えるときは、`.fds` を直接直さずにスクリプトを
+`python tools/gen_cases.py cases`）。共通の設定を変えるときは、`.fds` を直接直さずにスクリプトを
 直して再生成する。
 
 ### 出力
@@ -42,8 +42,8 @@ CO 収率 0.05、格子 0.1 m（流体部分だけにメッシュ）、計算時
 
 ## ケースを比べる図（`compare`、出力は `cases/compare/`）
 
-`cases/` で
-`../.venv/bin/python -m fds_analysis compare case00_box case01_straight case02_lshape case03_ushape --names box straight L-shape U-shape --t-avg 250 300`
+`fds_work/` で
+`python -m fds_analysis compare cases/case00_box cases/case01_straight cases/case02_lshape cases/case03_ushape --names box straight L-shape U-shape --t-avg 250 300`
 （階段 case04 は今は入れていない）。廊下の中心線は、`gen_cases.py` が `.fds` に書く `CENTERLINE:` の行から読む。
 
 | 図 | 内容 |

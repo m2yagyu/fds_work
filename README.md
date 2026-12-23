@@ -15,21 +15,26 @@
 
 ## 最初の準備
 
-WSL2 の Ubuntu のターミナルで、ホームフォルダに取ってきます（`<URL>` は指導教員から聞いてください）。
+WSL2 の Ubuntu（24.04 以降）のターミナルで、ホームフォルダに取ってきます（`<URL>` は指導教員から聞いてください）。
 
 ```bash
+sudo apt update
+sudo apt install -y git python3-venv python3-pip fonts-noto-cjk
 cd ~
 git clone <URL> fds_work
 cd fds_work
 ```
 
-解析パッケージを、このフォルダの venv に入れます（Python 3.12 以上）。
+解析パッケージを、このフォルダの仮想環境（`.venv`）に入れます。
 
 ```bash
-python3 -m venv .venv
-.venv/bin/pip install -e ".[dev]"
-.venv/bin/python -m pytest tests        # テストがすべて通れば準備完了
+python3 -m venv .venv            # 1 回だけ
+source .venv/bin/activate        # ターミナルを開くたびに
+pip install -e ".[dev]"
+python -m pytest -q              # failed がなければ準備完了
 ```
+
+以下のコマンドは、`~/fds_work` で `source .venv/bin/activate` した状態（行の先頭に `(.venv)`）で打ちます。
 
 `-e` で入れているので、`git pull` でパッケージが更新されたら、そのまま新しい版が使われます。
 依存するパッケージが増えたときだけ、上の `pip install` をもう一度実行します。
@@ -48,11 +53,11 @@ bash run.sh                 # FDS を MPI で実行（終わるまでターミ�
 `fds_work/` で:
 
 ```bash
-.venv/bin/python -m fds_analysis quicklook cases/case00_box          # 量ごと・断面ごとの図 + 数値のまとめ
-.venv/bin/python -m fds_analysis report cases/case00_box             # + 開口の流れなどの解析
-.venv/bin/python -m fds_analysis animate cases/case00_box --list     # 作れるアニメーションの一覧
-.venv/bin/python -m fds_analysis animate cases/case00_box            # すべて MP4 に
-.venv/bin/python -m fds_analysis --help
+python -m fds_analysis quicklook cases/case00_box          # 量ごと・断面ごとの図 + 数値のまとめ
+python -m fds_analysis report cases/case00_box             # + 開口の流れなどの解析
+python -m fds_analysis animate cases/case00_box --list     # 作れるアニメーションの一覧
+python -m fds_analysis animate cases/case00_box            # すべて MP4 に
+python -m fds_analysis --help
 ```
 
 図と動画は `cases/case00_box/figures/` にできます。設定ファイルは要りません。必要な情報はすべて
@@ -72,9 +77,8 @@ bash run.sh                 # FDS を MPI で実行（終わるまでターミ�
 `compare` で作ります。並べた順が凡例と色の順になります。
 
 ```bash
-cd cases
-../.venv/bin/python -m fds_analysis compare case00_box case01_straight case02_lshape case03_ushape \
-    --names box straight L-shape U-shape --t-avg 250 300      # 図は cases/compare/ に
+python -m fds_analysis compare cases/case00_box cases/case01_straight cases/case02_lshape \
+    cases/case03_ushape --names box straight L-shape U-shape --t-avg 250 300   # 図は cases/compare/ に
 ```
 
 ## ケースの設定を変えるとき
@@ -82,7 +86,7 @@ cd cases
 `.fds` を直接直さず、`tools/gen_cases.py` を直してから作り直します（5 ケースで設定がずれないように）。
 
 ```bash
-.venv/bin/python tools/gen_cases.py cases
+python tools/gen_cases.py cases
 ```
 
 直したら `git diff` で、変わったところを確かめてください。
