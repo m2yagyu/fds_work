@@ -25,7 +25,8 @@ git clone https://github.com/m2yagyu/fds_work.git fds_work
 cd fds_work
 ```
 
-解析パッケージを、このフォルダの仮想環境（`.venv`）に入れます。
+解析パッケージを仮想環境に入れます。ここでは `fds_work` の中の `.venv` に作る例です（場所と名前は自由です）。
+すでに自分の仮想環境（例 `~/.fds_python`）があれば、1 行目を飛ばし、2 行目をその場所（`source ~/.fds_python/bin/activate`）に変えて使えます。
 
 ```bash
 python3 -m venv .venv            # 1 回だけ
@@ -34,7 +35,7 @@ pip install -e ".[dev]"
 python -m pytest -q              # failed がなければ準備完了
 ```
 
-以下のコマンドは、`~/fds_work` で `source .venv/bin/activate` した状態（行の先頭に `(.venv)`）で打ちます。
+以下のコマンドは、`~/fds_work` で仮想環境に入った状態（行の先頭に `(.venv)` など）で打ちます。
 
 `-e` で入れているので、`git pull` でパッケージが更新されたら、そのまま新しい版が使われます。
 依存するパッケージが増えたときだけ、上の `pip install` をもう一度実行します。
