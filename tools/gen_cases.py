@@ -14,8 +14,9 @@ The .fds files are generated: change the shared settings here and regenerate, ra
 editing the five files by hand (they would drift apart).
 
 `path` (corridor cases) is the corridor centerline from the room's opening to the exit, in plan
-(x, y). It is not written to the .fds; tools/thesis_figures.py uses it for the path distance
-along the centerline, the turn positions and the walking direction at each station.
+(x, y). It is written to the .fds as a comment line "CENTERLINE: x,y x,y ..." (FDS ignores it);
+`python -m fds_analysis compare` reads it for the distance along the centerline, the turns and
+the walking direction at each station.
 """
 import sys
 from pathlib import Path
@@ -291,7 +292,9 @@ def build(name, c):
         lines += ["Corridor stations at path distance d from the room, on the centerline: eye-height",
                   "point, layer height, and soot/gas flow through the corridor cross-section.",
                   f"Sign of the flows: {c['direction']} (the walking direction).",
-                  "Station positions are those of the research case."]
+                  "Station positions are those of the research case.",
+                  "Corridor centerline in plan (x,y [m]), from the room's opening to the exit:",
+                  "CENTERLINE: " + "  ".join(f"{x:g},{y:g}" for x, y in c["path"])]
         for s in c["stations"]:
             lines += station(*s)
         lines.append("")

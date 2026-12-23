@@ -12,4 +12,4 @@ Layout:
   cli.py     command line, run as `python -m fds_analysis`
 """
 
-__version__ = "0.4.0"
+__version__ = "0.5.0"

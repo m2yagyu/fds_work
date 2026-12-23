@@ -61,6 +61,8 @@ Corridor stations at path distance d from the room, on the centerline: eye-heigh
 point, layer height, and soot/gas flow through the corridor cross-section.
 Sign of the flows: +y along the whole corridor (the walking direction).
 Station positions are those of the research case.
+Corridor centerline in plan (x,y [m]), from the room's opening to the exit:
+CENTERLINE: 2.5,5  2.5,35
 &DEVC ID='VIS_d02.5', XYZ=2.5,7.5,1.7, QUANTITY='VISIBILITY' /
 &DEVC ID='EXT_d02.5', XYZ=2.5,7.5,1.7, QUANTITY='EXTINCTION COEFFICIENT' /
 &DEVC ID='LH_d02.5', XB=2.5,2.5, 7.5,7.5, 0.0,2.6, QUANTITY='LAYER HEIGHT' /

@@ -2,10 +2,9 @@
 
 卒業論文の FDS 計算のための作業一式です。
 
-- `src/fds_analysis/` : FDS の結果を図・動画にする解析パッケージ（Python）
+- `src/fds_analysis/` : FDS の結果を図・動画にする解析パッケージ（Python）。複数のケースを比べる図も作る
 - `cases/` : 卒論の本計算 case00〜04 の入力ファイル（`.fds`）と実行スクリプト（`run.sh`）
 - `tools/gen_cases.py` : 本計算の `.fds` と `run.sh` を 1 か所の定義から作るスクリプト
-- `tools/thesis_figures.py` : ケースを比べる図を作るスクリプト
 - `tests/` : 解析パッケージのテスト
 
 計算結果はこのリポジトリには入っていません。各自が自分の PC で計算します。
@@ -69,10 +68,13 @@ bash run.sh                 # FDS を MPI で実行（終わるまでターミ�
 
 3D の煙の動画（`smoke3d`）には Smokeview が必要で、作っている間は Smokeview のウィンドウが開きます。
 
-ケースを比べる図（box と廊下 3 ケース）は、4 ケースの計算が済んでから:
+複数のケースを比べる図（火災室だけのケースの詳しい図と、廊下に沿った煙の到達・すすの流れ）は
+`compare` で作ります。並べた順が凡例と色の順になります。
 
 ```bash
-.venv/bin/python tools/thesis_figures.py --t-avg 250 300     # 図は cases/thesis_figures/ に
+cd cases
+../.venv/bin/python -m fds_analysis compare case00_box case01_straight case02_lshape case03_ushape \
+    --names box straight L-shape U-shape --t-avg 250 300      # 図は cases/compare/ に
 ```
 
 ## ケースの設定を変えるとき

@@ -40,22 +40,26 @@ CO 収率 0.05、格子 0.1 m（流体部分だけにメッシュ）、計算時
 8 プロセスのケースは、PC のコア数に余裕がなければ同時に 1 本だけ流す（`nproc` でコア数を確かめる）。
 計算結果はケースのフォルダに書き込まれるが、git には入らない（`.gitignore`）。
 
-## 卒論の比較の図（`cases/thesis_figures/`）
+## ケースを比べる図（`compare`、出力は `cases/compare/`）
 
-`.venv/bin/python tools/thesis_figures.py [--t-avg 250 300]` で作る（階段 case04 は保留中で入れていない）。
+`cases/` で
+`../.venv/bin/python -m fds_analysis compare case00_box case01_straight case02_lshape case03_ushape --names box straight L-shape U-shape --t-avg 250 300`
+（階段 case04 は今は入れていない）。廊下の中心線は、`gen_cases.py` が `.fds` に書く `CENTERLINE:` の行から読む。
 
 | 図 | 内容 |
 |---|---|
-| `box_soot_budget` | 火災室のすすの収支：発生 ＝ 開口から出る量 ＋ 室内にたまる量 |
-| `box_layer_visibility` | 煙層の高さと、目の高さの見通し距離の時間変化 |
-| `box_extinction_profile` | x = 2.5 m の減光係数の高さ×時刻の分布（白線：見通し距離 1.5 m） |
-| `box_mixed_estimate` | 室内のすすの量から求めた減光係数（室内一様、上層だけ）と FDS の値の比較 |
-| `box_doorway_time` | 開口の中性帯の高さ、ガスとすすの出入りの時間変化 |
+| `<CHID>_soot_budget` | 火災室のすすの収支：発生 ＝ 開口から出る量 ＋ 室内にたまる量 |
+| `<CHID>_layer_visibility` | 煙層の高さと、目の高さの見通し距離の時間変化 |
+| `<CHID>_extinction_profile` | x = 2.5 m の減光係数の高さ×時刻の分布（白線：見通し距離 1.5 m） |
+| `<CHID>_mixed_estimate` | 室内のすすの量から求めた減光係数（室内一様、上層だけ）と FDS の値の比較 |
+| `<CHID>_doorway_time` | 開口の中性帯の高さ、ガスとすすの出入りの時間変化 |
 | `cmp_arrival` | 煙が届く時刻と見通し距離が 1.5 m を下回る時刻を、中心線に沿った距離に対して（直線で当てはめた速さ付き） |
 | `cmp_soot_flux` | 廊下の各断面を通るすすの流量 / 発生量（正味、出口向き、火災室向き） |
 | `cmp_layer_height` | 廊下に沿った煙層の高さ |
 | `cmp_room` | 火災室に戻るすす、室内のすすの量、室内の見通し距離、開口から出るガス |
-| `thesis_summary.json` | 上の図の主な数値 |
+| `compare_summary.json` | 上の図の主な数値 |
 
-距離は廊下の中心線（`gen_cases.py` の `path`）に沿って測る。地点名 `dNN.N` とは必ずしも一致しない
+`<CHID>_*` は廊下のないケース（case00_box）だけに作る。
+
+距離は廊下の中心線（`gen_cases.py` の `path`、`.fds` の `CENTERLINE:` 行）に沿って測る。地点名 `dNN.N` とは必ずしも一致しない
 （U 字の d17.5 は 15.7 m、d29.5 は 27.7 m）。

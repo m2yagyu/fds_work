@@ -107,9 +107,19 @@ class FdsInput:
 
     namelists: list[Namelist]
     path: Path | None = None
+    text: str = ""
 
     def all(self, group: str) -> list[Namelist]:
         return [n for n in self.namelists if n.group == group.upper()]
+
+    def tagged_line(self, tag: str) -> str | None:
+        """Rest of the first comment line that starts with "TAG:" (outside namelists), or None.
+
+        FDS ignores text outside namelists; generated inputs use such lines to carry facts that
+        FDS has no keyword for (e.g. "CENTERLINE: 2.5,5 2.5,35").
+        """
+        m = re.search(rf"^[ \t]*{re.escape(tag)}:(.*)$", self.text, re.M)
+        return m.group(1).strip() if m else None
 
     @property
     def chid(self) -> str | None:
@@ -147,7 +157,7 @@ class FdsInput:
 
 
 def parse_fds_input(text: str, path: Path | None = None) -> FdsInput:
-    return FdsInput([Namelist(g, _params(b)) for g, b in _blocks(text)], path)
+    return FdsInput([Namelist(g, _params(b)) for g, b in _blocks(text)], path, text)
 
 
 def read_fds_input(path: str | Path) -> FdsInput:

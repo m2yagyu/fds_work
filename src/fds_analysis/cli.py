@@ -4,6 +4,8 @@
                        plane) and summary
   report CASE_DIR      quicklook plus the analyses that apply to the run (e.g. doorway flow)
   animate CASE_DIR     MP4 animations of the slices (2D) and of the smoke (3D)
+  compare CASE_DIR...  several runs together: the fire room alone in detail, and smoke
+                       arrival and soot transport along the corridor (see compare.py)
 
 Everything is read from the .fds file and the FDS output; there is no per-case settings file.
 Options: --chid (several runs in one folder), --name, --t-avg, --out-dir.
@@ -47,6 +49,14 @@ def _parser():
                            help="time range shown [s] (default: whole run)")
             s.add_argument("--dt", type=float, help="time between frames [s] (default: <=240 frames)")
             s.add_argument("--fps", type=float, default=12, help="frames per second (default 12)")
+    s = sub.add_parser("compare", help="several runs together (room in detail, corridor transport)")
+    s.add_argument("case_dirs", nargs="+", metavar="CASE_DIR",
+                   help="case directories, in the order of the legends and colors")
+    s.add_argument("--names", nargs="+", metavar="NAME",
+                   help="labels in the figures, one per case (default: &HEAD TITLE)")
+    s.add_argument("--t-avg", nargs=2, type=float, metavar=("T0", "T1"),
+                   help="averaging window [s] for all runs (default: second half of the first)")
+    s.add_argument("--out-dir", help="output directory (default: <parent of the cases>/compare)")
     return p
 
 
@@ -95,6 +105,13 @@ def _animate(data, args):
 
 def main(argv=None):
     args = _parser().parse_args(argv)
+    if args.command == "compare":
+        from fds_analysis.compare import compare
+        try:
+            compare(args.case_dirs, names=args.names, t_avg=args.t_avg, out_dir=args.out_dir)
+        except (ValueError, FileNotFoundError) as e:
+            sys.exit(f"fds_analysis: {e}")
+        return
     try:
         cfg = load_config(args.case_dir, chid=args.chid, name=args.name,
                           t_avg=tuple(args.t_avg) if args.t_avg else None,
