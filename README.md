@@ -15,13 +15,13 @@
 
 ## 最初の準備
 
-WSL2 の Ubuntu（24.04 以降）のターミナルで、ホームフォルダに取ってきます（`<URL>` は指導教員から聞いてください）。
+WSL2 の Ubuntu（24.04 以降）のターミナルで、ホームフォルダに取ってきます。
 
 ```bash
 sudo apt update
 sudo apt install -y git python3-venv python3-pip fonts-noto-cjk
 cd ~
-git clone <URL> fds_work
+git clone https://github.com/m2yagyu/fds_work.git fds_work
 cd fds_work
 ```
 
