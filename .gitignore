@@ -1,0 +1,40 @@
+# ---------------------------------------------------------------------------
+# What this repository shares: the analysis package (src/, tests/), the case
+# generator (tools/), the input files and run scripts of the thesis cases, and
+# the READMEs / reading list. Calculation results are never tracked.
+# ---------------------------------------------------------------------------
+
+# Cases: track only the README and, in case00-04, the input (.fds) and run.sh.
+# Everything FDS or the analysis writes there (results, figures/, MP4) is ignored,
+# for the students' own runs as well.
+cases/*
+!cases/README.md
+!cases/case0[0-4]_*/
+cases/case0[0-4]_*/*
+!cases/case0[0-4]_*/*.fds
+!cases/case0[0-4]_*/run.sh
+cases/*/*_cat.fds
+# Lab-only test case (not one of the thesis cases)
+cases/case00_test/
+
+# Documents (manuals, install guide, notes) are distributed separately
+docs/
+
+# Notes for the lab's Claude Code sessions (machine-specific)
+CLAUDE.md
+
+# Reading list for the thesis (distributed with the documents)
+references/
+
+# Python environments and caches
+fds_venv/
+.venv/
+__pycache__/
+*.egg-info/
+build/
+.pytest_cache/
+
+# Editors and OS
+*~
+.DS_Store
+.vscode/
