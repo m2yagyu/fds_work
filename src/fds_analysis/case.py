@@ -72,6 +72,14 @@ class CaseData:
             self._slices[key] = load_slice(self.sim, quantity, axis, value)
         return self._slices[key]
 
+    def volume_quantities(self) -> list[str]:
+        """Quantities of the 3D slices in the output (e.g. ["TEMPERATURE"])."""
+        out = []
+        for s in self.sim.slices:
+            if s.type == "3D" and s.quantity.name not in out:
+                out.append(s.quantity.name)
+        return out
+
     def planar_slices(self) -> list[dict]:
         """Every 2D slice in the output: {quantity, axis, value, vector}."""
         seen, out = set(), []

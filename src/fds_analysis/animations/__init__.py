@@ -4,18 +4,22 @@
                              the slice has VECTOR=.TRUE.
   smoke3d                    3D: smoke transport (SOOT DENSITY) and flame (HRRPUV), when the
                              run has combustion (&REAC); rendered by Smokeview
+  <quantity>_3d              3D: one per 3D SLCF (e.g. XB = the whole domain), volume-rendered
+                             with PyVista (e.g. temperature_3d)
 
-The 3D movie is for visual impact only; quantitative reading is done on the 2D slices.
+The 3D movies are for visual impact only; quantitative reading is done on the 2D slices.
 """
 
 from pathlib import Path
 
 from fds_analysis.animations.slice2d import slice_animation
 from fds_analysis.animations.smokeview import smokeview_animation
+from fds_analysis.animations.volume3d import volume_animation
 
 RUNNERS = {
     "slice": slice_animation,
     "smokeview": smokeview_animation,
+    "volume": volume_animation,
 }
 
 
@@ -33,6 +37,9 @@ def available_animations(data) -> list[dict]:
     if combustion:
         specs.append({"type": "smokeview", "name": "smoke3d",
                       "smoke": ["SOOT DENSITY", "HRRPUV"]})
+    for q in data.volume_quantities():
+        specs.append({"type": "volume", "name": f"{q.lower().replace(' ', '_')}_3d",
+                      "quantity": q})
     return specs
 
 
