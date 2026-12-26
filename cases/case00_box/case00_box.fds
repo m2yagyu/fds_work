@@ -67,6 +67,6 @@ density) and visibility.
 3D temperature over the whole domain (every cell; for the 3D animation)
 &SLCF XB=0.0,5.0, 0.0,5.0, 0.0,2.6, QUANTITY='TEMPERATURE' /
 
-&DUMP DT_DEVC=1.0, DT_SLCF=1.0 /
+&DUMP DT_DEVC=1.0, DT_SLCF=1.0, DT_SL3D=1.0 /
 
 &TAIL /

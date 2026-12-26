@@ -314,7 +314,7 @@ def build(name, c):
         lines += slices(c["extra_slices"])
     lines += ["3D temperature over the whole domain (every cell; for the 3D animation)",
               f"&SLCF XB={domain(c['meshes'])}, QUANTITY='TEMPERATURE' /"]
-    lines += ["", "&DUMP DT_DEVC=1.0, DT_SLCF=1.0 /", "", "&TAIL /", ""]
+    lines += ["", "&DUMP DT_DEVC=1.0, DT_SLCF=1.0, DT_SL3D=1.0 /", "", "&TAIL /", ""]
     return "\n".join(lines), len(meshes), cells
 
 

@@ -154,6 +154,6 @@ Vertical slices along the other corridor segments / the second flight
 3D temperature over the whole domain (every cell; for the 3D animation)
 &SLCF XB=0.0,18.4, 0.0,20.0, 0.0,2.6, QUANTITY='TEMPERATURE' /
 
-&DUMP DT_DEVC=1.0, DT_SLCF=1.0 /
+&DUMP DT_DEVC=1.0, DT_SLCF=1.0, DT_SL3D=1.0 /
 
 &TAIL /
