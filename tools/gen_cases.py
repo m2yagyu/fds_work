@@ -270,6 +270,13 @@ def stair_outputs():
     return out
 
 
+def domain(meshes):
+    """XB of the box enclosing all meshes (FDS writes the part inside each mesh)."""
+    lo = [min(m[k] for m in meshes) for k in (1, 3, 5)]
+    hi = [max(m[k] for m in meshes) for k in (2, 4, 6)]
+    return ", ".join(f"{f(a)},{f(b)}" for a, b in zip(lo, hi))
+
+
 def build(name, c):
     meshes = [mesh(*m) for m in c["meshes"]]
     cells = sum(n for _, n in meshes)
@@ -305,6 +312,8 @@ def build(name, c):
     if c["extra_slices"]:
         lines += ["Vertical slices along the other corridor segments / the second flight"]
         lines += slices(c["extra_slices"])
+    lines += ["3D temperature over the whole domain (every cell; for the 3D animation)",
+              f"&SLCF XB={domain(c['meshes'])}, QUANTITY='TEMPERATURE' /"]
     lines += ["", "&DUMP DT_DEVC=1.0, DT_SLCF=1.0 /", "", "&TAIL /", ""]
     return "\n".join(lines), len(meshes), cells
 

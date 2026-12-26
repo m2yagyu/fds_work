@@ -149,6 +149,8 @@ Vertical slices along the other corridor segments / the second flight
 &SLCF PBX=4.3, QUANTITY='TEMPERATURE', VECTOR=.TRUE. /
 &SLCF PBX=4.3, QUANTITY='EXTINCTION COEFFICIENT' /
 &SLCF PBX=4.3, QUANTITY='VISIBILITY' /
+3D temperature over the whole domain (every cell; for the 3D animation)
+&SLCF XB=0.0,5.2, 0.0,10.4, 0.0,5.6, QUANTITY='TEMPERATURE' /
 
 &DUMP DT_DEVC=1.0, DT_SLCF=1.0 /
 

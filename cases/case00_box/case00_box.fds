@@ -64,6 +64,8 @@ density) and visibility.
 &SLCF PBY=2.5, QUANTITY='TEMPERATURE', VECTOR=.TRUE. /
 &SLCF PBY=2.5, QUANTITY='EXTINCTION COEFFICIENT' /
 &SLCF PBY=2.5, QUANTITY='VISIBILITY' /
+3D temperature over the whole domain (every cell; for the 3D animation)
+&SLCF XB=0.0,5.0, 0.0,5.0, 0.0,2.6, QUANTITY='TEMPERATURE' /
 
 &DUMP DT_DEVC=1.0, DT_SLCF=1.0 /
 
